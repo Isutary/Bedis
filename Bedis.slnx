@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Bedis/Bedis.vcxproj" Id="0dbec655-7028-4e6b-85dc-b0f3d537b0e6" />
+</Solution>
