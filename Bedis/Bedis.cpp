@@ -2,15 +2,23 @@
 
 #include "Dictionary.h"
 
-int main()
+void foo(Dictionary<int>* a)
 {
-    auto a = new Dictionary<int>();
-
     a->add("1", 10);
     a->add("2", 20);
     a->add("3", 30);
     a->add("4", 40);
-    a->remove("2");
+    a->add("5", 50);
+    a->add("6", 60);
+    a->add("7", 70);
+    a->add("8", 80);
+}
+
+int main()
+{
+    auto a = new Dictionary<int>();
+    foo(a);
+
     a->print();
 
     std::cout << std::endl;
