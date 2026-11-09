@@ -2,7 +2,7 @@
 
 #include "Dictionary.h"
 
-void foo(Dictionary<int>* a)
+void foo(Bedis::Dictionary<int>* a)
 {
     a->add("1", 10);
     a->add("2", 20);
@@ -16,7 +16,7 @@ void foo(Dictionary<int>* a)
 
 int main()
 {
-    auto a = new Dictionary<int>();
+    auto a = new  Bedis::Dictionary<int>();
     foo(a);
 
     a->print();
