@@ -11,7 +11,7 @@ namespace Bedis
 		using _Pair = std::pair<std::string, std::shared_ptr<T>>;
 		using _List = std::list<_Pair>;
 		using _Table = std::vector<_List>;
-		explicit Dictionary() : m_elementCount(0), m_tableSize(3)
+		explicit Dictionary(std::size_t minTableSize = 3) : m_elementCount(0), m_minTableSize(minTableSize), m_tableSize(minTableSize)
 		{
 			m_table = _Table(m_tableSize);
 		}
@@ -22,16 +22,16 @@ namespace Bedis
 
 			return it != m_table[idx].cend();
 		}
-		const T& get(const std::string_view key) const
+		std::shared_ptr<T> get(const std::string_view key) const
 		{
 			auto idx = getIndex(key);
 			auto it = find(key, idx);
 			if (it == m_table[idx].cend())
 			{
-				throw std::exception("Key does not exist.");
+				return nullptr;
 			}
 
-			return *it->second;
+			return it->second;
 		}
 		bool add(const std::string_view key, T value)
 		{
@@ -74,7 +74,6 @@ namespace Bedis
 			return m_tableSize;
 		}
 
-
 		// Helper method
 		void print()
 		{
@@ -90,6 +89,7 @@ namespace Bedis
 		}
 	private:
 		std::size_t m_elementCount;
+		std::size_t m_minTableSize;
 		std::size_t m_tableSize;
 		_Table m_table;
 		auto find(const std::string_view key, const std::size_t idx) const
@@ -102,7 +102,7 @@ namespace Bedis
 		{
 			double loadFactor = m_elementCount / static_cast<double>(m_tableSize);
 
-			if (loadFactor < 0.25)
+			if (loadFactor < 0.25 && m_tableSize / 2 >= m_minTableSize)
 			{
 				resize(m_tableSize / 2);
 			}
