@@ -1,0 +1,23 @@
+
+sequenceDiagram
+    participant C as Client
+    participant Q as Client SPSC Queue
+    participant W as Server Write Worker
+    participant H as Hash Bucket
+    participant M as Database Shared Memory
+
+    C->>Q: Enqueue STORE(key, value)
+    Note over C,Q: Publish completed request atomically
+    loop Poll queue
+        W->>Q: Check for available request
+    end
+    Q-->>W: STORE request
+    W->>W: Calculate hash(key)
+    W->>H: Acquire bucket lock
+    W->>M: Allocate and store value
+    M-->>W: Object offset
+    W->>H: Update linked list entry
+    W->>H: Release bucket lock
+    W->>Q: Publish success/failure response
+    Q-->>C: Write result
+    C->>C: Return true/false

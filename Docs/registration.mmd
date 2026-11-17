@@ -1,0 +1,18 @@
+
+sequenceDiagram
+    participant C as Client Library
+    participant S as Server
+    participant OS as Windows Kernel
+
+    C->>S: Register client (bootstrap IPC)
+    S->>OS: Create per-client shared memory
+    OS-->>S: Mapping handle / identifier
+    S->>S: Initialize queue and read mailbox
+    S->>S: Assign write and read workers
+    S-->>C: Mapping information and layout metadata
+    C->>OS: Map communication region (read/write)
+    C->>OS: Map database region (read-only)
+    OS-->>C: Local virtual addresses
+    C->>C: Initialize client library
+    Note over C,S: Registration complete
+  

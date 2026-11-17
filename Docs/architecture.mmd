@@ -1,0 +1,64 @@
+
+flowchart TB
+    subgraph CLIENTS["CLIENT PROCESSES"]
+        direction LR
+        C1["Client 1<br/>Client Library"]
+        C2["Client 2<br/>Client Library"]
+    end
+
+    subgraph IPC["PER-CLIENT SHARED MEMORY — READ/WRITE"]
+        direction LR
+        subgraph M1["Client 1 Region"]
+            Q1["SPSC Write Queue"]
+            R1["Read Mailbox<br/>Atomic State + Key + Result"]
+        end
+        subgraph M2["Client 2 Region"]
+            Q2["SPSC Write Queue"]
+            R2["Read Mailbox<br/>Atomic State + Key + Result"]
+        end
+    end
+
+    subgraph SERVER["DATABASE SERVER"]
+        REG["Registration / Shared Memory Manager"]
+
+        subgraph W["WRITE WORKERS"]
+            W1["Write Worker 1"]
+            W2["Write Worker 2"]
+        end
+
+        subgraph RD["READ WORKERS"]
+            D1["Read Worker 1<br/>Sleeps until requested"]
+            D2["Read Worker 2<br/>Sleeps until requested"]
+        end
+
+        IDX["Hash Table<br/>Vector of Linked Lists<br/>Per-Bucket Locks"]
+        ALLOC["Shared Memory Allocator"]
+    end
+
+    subgraph DATA["DATABASE SHARED MEMORY — SERVER WRITE / CLIENT READ"]
+        STORE["Stored Objects<br/>Offsets + Sizes"]
+    end
+
+    C1 --> Q1
+    C1 --> R1
+    C2 -.-> Q2
+    C2 -.-> R2
+
+    C1 --> REG
+    C2 -.-> REG
+
+    Q1 --> W1
+    Q2 -.-> W2
+    R1 <--> D1
+    R2 <-.-> D2
+
+    W1 --> IDX
+    W2 -.-> IDX
+    D1 --> IDX
+    D2 -.-> IDX
+
+    IDX --> ALLOC
+    ALLOC --> STORE
+
+    STORE -->|"Direct read"| C1
+    STORE -.->|"Direct read"| C2

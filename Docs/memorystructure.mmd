@@ -1,0 +1,57 @@
+flowchart TB
+    subgraph CLIENTS["CLIENT PROCESSES"]
+        direction LR
+        C1["Client 1<br/>Client Library"]
+        C2["Client 2<br/>Client Library"]
+    end
+
+    subgraph COMM["PER-CLIENT COMMUNICATION REGIONS"]
+        direction LR
+        subgraph M1["Client 1 — RW"]
+            Q1["SPSC Write Queue"]
+            R1["Read Mailbox<br/>Key + Atomic State<br/>Offset + Size"]
+        end
+
+        subgraph M2["Client 2 — RW"]
+            Q2["SPSC Write Queue"]
+            R2["Read Mailbox<br/>Key + Atomic State<br/>Offset + Size"]
+        end
+    end
+
+    subgraph SERVER["DATABASE SERVER"]
+        W1["Write Worker 1"]
+        D1["Read Worker 1"]
+        W2["Write Worker 2"]
+        D2["Read Worker 2"]
+        HASH["Hash Table<br/>Vector of Linked Lists<br/>Per-Bucket Locks"]
+    end
+
+    subgraph DB["DATABASE SHARED MEMORY"]
+        BUCKETS["Stored Object Region"]
+        V1["Object A"]
+        V2["Object B"]
+        V3["Object C"]
+        BUCKETS --- V1
+        BUCKETS --- V2
+        BUCKETS --- V3
+    end
+
+    C1 --> Q1
+    C1 --> R1
+    C2 -.-> Q2
+    C2 -.-> R2
+
+    Q1 --> W1
+    R1 <--> D1
+    Q2 -.-> W2
+    R2 <-.-> D2
+
+    W1 --> HASH
+    D1 --> HASH
+    W2 -.-> HASH
+    D2 -.-> HASH
+
+    HASH --> BUCKETS
+
+    BUCKETS -->|"Read-only access"| C1
+    BUCKETS -.->|"Read-only access"| C2

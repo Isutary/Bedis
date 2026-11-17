@@ -1,0 +1,25 @@
+
+sequenceDiagram
+    participant C as Client
+    participant R as Read Mailbox
+    participant T as Server Read Thread
+    participant H as Hash Bucket
+    participant M as Database Shared Memory
+
+    Note over T: Thread sleeping
+    C->>R: Write requested key
+    C->>R: Publish REQUESTED (atomic release)
+    C->>T: Wake read thread
+    T->>R: Observe REQUESTED (atomic acquire)
+    T->>H: Hash key and acquire bucket lock
+    T->>H: Traverse linked list
+    H-->>T: Object offset and size (or not found)
+    T->>H: Release bucket lock
+    T->>R: Write result and publish COMPLETED
+    loop Wait for completion
+        C->>R: Poll atomic state
+    end
+    R-->>C: Offset and size
+    C->>M: Resolve offset and read object directly
+    M-->>C: Object data
+    C->>R: Reset mailbox to IDLE
