@@ -145,6 +145,7 @@
   <ItemGroup>
     <ClInclude Include="Dictionary.h" />
     <ClInclude Include="pch.h" />
+    <ClInclude Include="RegistrationPipe.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
