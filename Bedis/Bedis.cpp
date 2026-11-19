@@ -1,27 +1,34 @@
-#include <iostream>
+#include "pch.h"
+#include <conio.h>
 
 #include "Dictionary.h"
-
-void foo(Bedis::Dictionary<int>* a)
-{
-    a->add("1", 10);
-    a->add("2", 20);
-    a->add("3", 30);
-    a->add("4", 40);
-    a->add("5", 50);
-    a->add("6", 60);
-    a->add("7", 70);
-    a->add("8", 80);
-}
+#include "RegistrationPipe.h"
+#include "SharedMemory.h"
 
 int main()
 {
-    auto a = new  Bedis::Dictionary<int>();
-    foo(a);
+	std::cout << "Running..." << std::endl;
 
-    a->print();
+	//auto regPipe = RegistrationPipe();
+	auto sharedMemory = SharedMemory(L"Test123", 65536);
 
-    std::cout << std::endl;
+	try
+	{
+		//regPipe.Listen();
 
-    std::cout << "Item: " << a->get("1");
+		auto baseAddress = sharedMemory.GetBaseAddress();
+		void* p = new (baseAddress) int(999);
+
+		std::cout << "Number is: " << *reinterpret_cast<int*>(baseAddress) << std::endl;
+	}
+	catch(const std::runtime_error& ex)
+	{
+		std::cout << ex.what();
+	}
+
+
+	auto _ = _getch();
+	std::cout << "Finished" << std::endl;
+
+	return 0;
 }

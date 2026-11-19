@@ -1,0 +1,19 @@
+#pragma once
+
+#include "pch.h"
+
+class SharedMemory
+{
+public:
+	SharedMemory(std::wstring_view name, const std::size_t size);
+	~SharedMemory();
+	HANDLE GetHandle() const { return m_memory; }
+	void* GetBaseAddress() const { return m_baseAddress; }
+	std::wstring_view GetName() const { return m_name; }
+	std::size_t GetSize() const { return m_size; }
+private:
+	HANDLE m_memory;
+	void* m_baseAddress;
+	std::wstring m_name;
+	std::size_t m_size;
+};
