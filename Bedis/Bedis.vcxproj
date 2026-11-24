@@ -140,6 +140,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Bedis.cpp" />
+    <ClCompile Include="MemoryManager.cpp" />
     <ClCompile Include="pch.cpp" />
     <ClCompile Include="ClientManager.cpp" />
     <ClCompile Include="RegistrationPipe.cpp" />
@@ -148,6 +149,7 @@
   <ItemGroup>
     <ClInclude Include="Client.h" />
     <ClInclude Include="Dictionary.h" />
+    <ClInclude Include="MemoryManager.h" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="ClientManager.h" />
     <ClInclude Include="RegistrationPipe.h" />

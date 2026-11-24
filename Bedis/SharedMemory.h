@@ -6,6 +6,8 @@ class SharedMemory
 {
 public:
 	SharedMemory(std::wstring_view name, const std::size_t size);
+	SharedMemory(const SharedMemory& other) = delete;
+	SharedMemory& operator=(const SharedMemory& other) = delete;
 	~SharedMemory();
 	HANDLE GetHandle() const { return m_memory; }
 	void* GetBaseAddress() const { return m_baseAddress; }

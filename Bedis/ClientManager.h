@@ -1,16 +1,20 @@
 #pragma once
 
 #include "pch.h"
-#include "RegistrationPipe.h"
 #include "Client.h"
+#include "MemoryManager.h"
 
 class ClientManager
 {
 public:
-	ClientManager(RegistrationPipe&& registrationPipe) : m_registrationPipe(std::move(registrationPipe)) {}
-	void Listen();
+	ClientManager(MemoryManager& memoryManager) : m_memoryManager(&memoryManager) {}
+	ClientManager(const ClientManager& other) = delete;
+	ClientManager& operator=(const ClientManager& other) = delete;
+	Client* CreateClient(std::uint32_t id);
+	void DeleteClient(std::uint32_t id);
+	Client* GetClient(std::uint32_t id);
 private:
-	RegistrationPipe m_registrationPipe;
-	std::vector<Client> m_clients;
-	std::wstring Register();
+	MemoryManager* m_memoryManager;
+	std::list<std::unique_ptr<Client>> m_clients;
+	std::list<std::unique_ptr<Client>>::const_iterator find(std::uint32_t id);
 };

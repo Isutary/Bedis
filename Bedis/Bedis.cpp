@@ -10,10 +10,5 @@ int main()
 {
 	std::cout << "Server starting up..." << std::endl;
 
-	auto regPipe = RegistrationPipe();
-	auto clientManager = ClientManager(std::move(regPipe));
-
-	clientManager.Listen();
-
 	return 0;
 }

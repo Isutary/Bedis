@@ -1,32 +1,50 @@
 #include "ClientManager.h"
 
-void ClientManager::Listen()
+Client* ClientManager::CreateClient(std::uint32_t id)
 {
-	std::cout << "Starting to listen..." << std::endl;
-
-	while (true)
+	auto it = find(id);
+	if (it != m_clients.cend())
 	{
-		try
-		{
-			m_registrationPipe.Listen();
-
-			auto response = Register();
-
-			m_registrationPipe.Write(response.data());
-
-			m_registrationPipe.Flush();
-			m_registrationPipe.Disconnect();
-		}
-		catch (const std::runtime_error& ex)
-		{
-			std::cout << ex.what() << std::endl;
-		}
+		throw std::runtime_error("Client with provided id already exists.");
 	}
+
+	auto memory = m_memoryManager->CreateMemory(std::to_wstring(id), 65536);
+	auto client = std::make_unique<Client>(id, m_memoryManager->GetDatabase(), memory);
+	auto ptr = client.get();
+
+	m_clients.push_back(std::move(client));
+
+	return ptr;
 }
 
-std::wstring ClientManager::Register()
+void ClientManager::DeleteClient(std::uint32_t id)
 {
+	auto it = find(id);
+	if (it == m_clients.cend())
+	{
+		return;
+	}
 
+	m_clients.erase(it);
+}
 
-	return std::wstring();
+Client* ClientManager::GetClient(std::uint32_t id)
+{
+	auto it = find(id);
+	if (it == m_clients.cend())
+	{
+		throw std::runtime_error("Client with provided id doesn't exist.");
+	}
+
+	return it->get();
+}
+
+std::list<std::unique_ptr<Client>>::const_iterator ClientManager::find(std::uint32_t id)
+{
+	auto it = std::find_if(
+		m_clients.begin(),
+		m_clients.end(),
+		[&id](const std::unique_ptr<Client>& current) -> bool { return current->GetId() == id; });
+
+	return it;
 }
