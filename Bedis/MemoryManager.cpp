@@ -1,49 +1,52 @@
 #include "MemoryManager.h"
 
-SharedMemory* MemoryManager::CreateMemory(std::wstring name, std::size_t size)
+namespace Bedis::Managers
 {
-	auto it = find(name);
-	if (it != m_clients.cend())
+	SharedMemory* MemoryManager::CreateMemory(std::wstring name, std::size_t size)
 	{
-		throw std::runtime_error("Shared memory region with provided name already exists.");
+		auto it = find(name);
+		if (it != m_clients.cend())
+		{
+			throw std::runtime_error("Shared memory region with provided name already exists.");
+		}
+
+		auto memory = std::make_unique<SharedMemory>(name, size);
+		auto ptr = memory.get();
+
+		m_clients.push_back(std::move(memory));
+
+		return ptr;
 	}
 
-	auto memory = std::make_unique<SharedMemory>(name, size);
-	auto ptr = memory.get();
-
-	m_clients.push_back(std::move(memory));
-
-	return ptr;
-}
-
-void MemoryManager::DeleteMemory(std::wstring name)
-{
-	auto it = find(name);
-	if (it == m_clients.cend())
+	void MemoryManager::DeleteMemory(std::wstring name)
 	{
-		return;
+		auto it = find(name);
+		if (it == m_clients.cend())
+		{
+			return;
+		}
+
+		m_clients.erase(it);
 	}
 
-	m_clients.erase(it);
-}
-
-SharedMemory* MemoryManager::GetMemory(std::wstring name) const
-{
-	auto it = find(name);
-	if (it == m_clients.cend())
+	SharedMemory* MemoryManager::GetMemory(std::wstring name) const
 	{
-		throw std::runtime_error("Shared memory region with provided name doesn't exist.");
+		auto it = find(name);
+		if (it == m_clients.cend())
+		{
+			throw std::runtime_error("Shared memory region with provided name doesn't exist.");
+		}
+
+		return it->get();
 	}
 
-	return it->get();
-}
+	std::list<std::unique_ptr<SharedMemory>>::const_iterator MemoryManager::find(std::wstring name) const
+	{
+		auto it = std::find_if(
+			m_clients.begin(),
+			m_clients.end(),
+			[&name](const std::unique_ptr<SharedMemory>& current) -> bool { return current->GetName() == name; });
 
-std::list<std::unique_ptr<SharedMemory>>::const_iterator MemoryManager::find(std::wstring name) const
-{
-	auto it = std::find_if(
-		m_clients.begin(), 
-		m_clients.end(), 
-		[&name](const std::unique_ptr<SharedMemory>& current) -> bool { return current->GetName() == name; });
-
-	return it;
+		return it;
+	}
 }
