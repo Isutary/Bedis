@@ -5,6 +5,8 @@
 
 namespace Bedis::Managers
 {
+	using SharedMemory = Bedis::Models::SharedMemory;
+	
 	class MemoryManager
 	{
 	public:

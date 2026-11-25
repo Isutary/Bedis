@@ -6,6 +6,8 @@
 
 namespace Bedis::Managers
 {
+	using Client = Bedis::Models::Client;
+	
 	class ClientManager
 	{
 	public:

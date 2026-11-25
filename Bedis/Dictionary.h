@@ -7,13 +7,14 @@ namespace Bedis
 	template <typename T>
 	class Dictionary
 	{
+	private:
+		using Pair = std::pair<std::string, std::shared_ptr<T>>;
+		using List = std::list<Pair>;
+		using Table = std::vector<List>;
 	public:
-		using _Pair = std::pair<std::string, std::shared_ptr<T>>;
-		using _List = std::list<_Pair>;
-		using _Table = std::vector<_List>;
 		explicit Dictionary(std::size_t minTableSize = 3) : m_elementCount(0), m_minTableSize(minTableSize), m_tableSize(minTableSize)
 		{
-			m_table = _Table(m_tableSize);
+			m_table = Table(m_tableSize);
 		}
 		bool exists(const std::string_view key) const
 		{
@@ -42,7 +43,7 @@ namespace Bedis
 				return false;
 			}
 
-			m_table[idx].push_back(_Pair(key, std::make_shared<T>(value)));
+			m_table[idx].push_back(Pair(key, std::make_shared<T>(value)));
 
 			m_elementCount++;
 			resize();
@@ -91,7 +92,7 @@ namespace Bedis
 		std::size_t m_elementCount;
 		std::size_t m_minTableSize;
 		std::size_t m_tableSize;
-		_Table m_table;
+		Table m_table;
 		auto find(const std::string_view key, const std::size_t idx) const
 		{
 			auto it = std::find_if(m_table[idx].cbegin(), m_table[idx].cend(), [key](const auto& current) -> bool { return current.first == key; });
@@ -113,7 +114,7 @@ namespace Bedis
 		}
 		void resize(const std::size_t newSize)
 		{
-			auto newTable = _Table(newSize);
+			auto newTable = Table(newSize);
 
 			for (auto& bucket : m_table)
 			{
