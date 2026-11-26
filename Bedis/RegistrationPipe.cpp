@@ -61,11 +61,11 @@ namespace Bedis::Models
 
 	void RegistrationPipe::Write(const wchar_t* message) const
 	{
-		unsigned long size = (std::wcslen(message) + 1) * sizeof(wchar_t);
+		auto size = (std::wcslen(message) + 1) * sizeof(wchar_t);
 		auto success = WriteFile(
 			m_pipe,
 			message,
-			size,
+			static_cast<DWORD>(size),
 			NULL,
 			NULL
 		);

@@ -12,7 +12,6 @@ int main()
 	using ClientManager = Bedis::Managers::ClientManager;
 	using RegistrationPipe = Bedis::Models::RegistrationPipe;
 
-	std::cout << "Server starting up..." << std::endl;
 
 	auto memoryManager = MemoryManager();
 	auto clientManager = ClientManager(memoryManager);
@@ -22,9 +21,14 @@ int main()
 	{
 		try
 		{
+			std::cout << "Listening..." << std::endl;
 			registrationPipe.Listen();
 
-			clientManager.CreateClient(registrationPipe.GetClientId());
+			auto* client = clientManager.CreateClient(registrationPipe.GetClientId());
+
+			registrationPipe.Write(client->GetMemoryName().data());
+
+			std::cout << "Client '" << client->GetId() << "' connected!" << std::endl << std::endl;
 
 			registrationPipe.Flush();
 			registrationPipe.Disconnect();
