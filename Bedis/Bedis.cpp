@@ -1,5 +1,4 @@
-#include "pch.h"
-#include <conio.h>
+#include <iostream>
 
 #include "Dictionary.h"
 #include "RegistrationPipe.h"
@@ -8,9 +7,9 @@
 
 int main()
 {
-	using MemoryManager = Bedis::Managers::MemoryManager;
-	using ClientManager = Bedis::Managers::ClientManager;
-	using RegistrationPipe = Bedis::Models::RegistrationPipe;
+	using MemoryManager = Bedis::Core::Managers::MemoryManager;
+	using ClientManager = Bedis::Core::Managers::ClientManager;
+	using RegistrationPipe = Bedis::Core::Models::RegistrationPipe;
 
 
 	auto memoryManager = MemoryManager();

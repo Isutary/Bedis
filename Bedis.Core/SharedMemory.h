@@ -1,10 +1,11 @@
 #pragma once
 
-#include "pch.h"
+#include <string>
+#include <Windows.h>
 
 #include "IWindowsApi.h"
 
-namespace Bedis::Models
+namespace Bedis::Core::Models
 {
 	class SharedMemory
 	{

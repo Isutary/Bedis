@@ -1,12 +1,15 @@
 #pragma once
 
-#include "pch.h"
+#include <string>
+#include <list>
+#include <memory>
+
 #include "SharedMemory.h"
 
-namespace Bedis::Managers
+namespace Bedis::Core::Managers
 {
-	using SharedMemory = Bedis::Models::SharedMemory;
-	
+	using SharedMemory = Bedis::Core::Models::SharedMemory;
+
 	class MemoryManager
 	{
 	public:

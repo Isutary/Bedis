@@ -1,10 +1,11 @@
 #pragma once
 
-#include "pch.h"
+#include <string>
+#include <Windows.h>
 
 #include "IWindowsApi.h"
 
-namespace Bedis::Models
+namespace Bedis::Core::Models
 {
 	class RegistrationPipe
 	{
@@ -16,7 +17,7 @@ namespace Bedis::Models
 		RegistrationPipe& operator=(RegistrationPipe&& other) = delete;
 		~RegistrationPipe();
 		void Listen();
-		void Write(const wchar_t* message) const;
+		void Write(const std::wstring& message) const;
 		void Flush() const;
 		void Disconnect();
 		const unsigned long GetClientId() const { return m_clientId; }

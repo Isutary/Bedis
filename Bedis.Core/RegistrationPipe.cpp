@@ -1,8 +1,10 @@
+#include "pch.h"
+
 #include "RegistrationPipe.h"
 
-namespace Bedis::Models
+namespace Bedis::Core::Models
 {
-	
+
 	RegistrationPipe::RegistrationPipe(IWindowsApi& api) : m_api(api)
 	{
 		auto pipe = m_api.CreateRegistrationPipe();
@@ -47,7 +49,7 @@ namespace Bedis::Models
 		}
 	}
 
-	void RegistrationPipe::Write(const wchar_t* message) const
+	void RegistrationPipe::Write(const std::wstring& message) const
 	{
 		auto success = m_api.WriteFile(m_pipe, message);
 

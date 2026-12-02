@@ -3,6 +3,7 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
+  <Project Path="Bedis.Core/Bedis.Core.vcxproj" Id="41fe7396-ab8b-421f-a983-8edf3d5e8802" />
   <Project Path="Bedis.Tests/Bedis.Tests.vcxproj" Id="daf49f1b-4e70-402c-9f44-e0e9083ddfad" />
   <Project Path="Bedis/Bedis.vcxproj" Id="0dbec655-7028-4e6b-85dc-b0f3d537b0e6" />
 </Solution>

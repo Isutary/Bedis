@@ -1,10 +1,11 @@
 #pragma once
 
-#include "pch.h"
+#include <thread>
+#include <string>
 
 #include "SharedMemory.h"
 
-namespace Bedis::Models
+namespace Bedis::Core::Models
 {
 	class Client
 	{

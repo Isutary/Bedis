@@ -1,6 +1,8 @@
+#include "pch.h"
+
 #include "ClientManager.h"
 
-namespace Bedis::Managers
+namespace Bedis::Core::Managers
 {
 	Client* ClientManager::CreateClient(std::uint32_t id)
 	{

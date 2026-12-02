@@ -1,6 +1,8 @@
 #pragma once
 
-#include "pch.h"
+#include <string>
+#include <Windows.h>
+
 #include "IWindowsApi.h"
 
 class WindowsApi : public IWindowsApi
@@ -14,8 +16,8 @@ public:
 	{
 		return ::CreateFileMapping(
 			INVALID_HANDLE_VALUE,
-			NULL, 
-			PAGE_READWRITE, 
+			NULL,
+			PAGE_READWRITE,
 			static_cast<DWORD>(size >> 32),
 			static_cast<DWORD>(size),
 			name.data());
@@ -31,8 +33,8 @@ public:
 	void* MapView(HANDLE hMemory) override
 	{
 		return ::MapViewOfFile(
-			hMemory, 
-			FILE_MAP_ALL_ACCESS, 
+			hMemory,
+			FILE_MAP_ALL_ACCESS,
 			0,
 			0,
 			0);

@@ -1,6 +1,8 @@
+#include "pch.h"
+
 #include "SharedMemory.h"
 
-namespace Bedis::Models
+namespace Bedis::Core::Models
 {
 	SharedMemory::SharedMemory(const std::wstring& name, const std::size_t size, IWindowsApi& api) : m_api(api)
 	{

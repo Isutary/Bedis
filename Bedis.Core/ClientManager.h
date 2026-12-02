@@ -1,14 +1,15 @@
 #pragma once
 
-#include "pch.h"
+#include <list>
+#include <memory>
 
 #include "Client.h"
 #include "MemoryManager.h"
 
-namespace Bedis::Managers
+namespace Bedis::Core::Managers
 {
-	using Client = Bedis::Models::Client;
-	
+	using Client = Bedis::Core::Models::Client;
+
 	class ClientManager
 	{
 	public:

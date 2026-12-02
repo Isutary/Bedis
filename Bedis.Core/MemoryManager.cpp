@@ -1,6 +1,8 @@
+#include "pch.h"
+
 #include "MemoryManager.h"
 
-namespace Bedis::Managers
+namespace Bedis::Core::Managers
 {
 	SharedMemory* MemoryManager::CreateMemory(std::wstring name, std::size_t size)
 	{

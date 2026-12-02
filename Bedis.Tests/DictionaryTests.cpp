@@ -1,6 +1,8 @@
 #include "pch.h"
 
-namespace Bedis::Tests
+#include "Dictionary.h"
+
+namespace Bedis::Core::Tests
 {
 	class DictionaryTest : public testing::Test
 	{
