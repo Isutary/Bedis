@@ -10,14 +10,14 @@
 // add headers that you want to pre-compile here
 #include "framework.h"
 
+#include <format>
 #include <iostream>
 #include <list>
-#include <vector>
-#include <string>
-#include <utility>
 #include <memory>
-#include <format>
+#include <string>
 #include <thread>
+#include <utility>
+#include <vector>
 #include <Windows.h>
 
 #endif //PCH_H

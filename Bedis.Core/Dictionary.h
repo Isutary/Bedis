@@ -1,10 +1,10 @@
 #pragma once
 
-#include <vector>
 #include <list>
-#include <string>
 #include <memory>
+#include <string>
 #include <utility>
+#include <vector>
 
 namespace Bedis::Core
 {

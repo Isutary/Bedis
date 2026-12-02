@@ -1,7 +1,7 @@
 #pragma once
 
+#include <string_view>
 #include <thread>
-#include <string>
 
 #include "SharedMemory.h"
 

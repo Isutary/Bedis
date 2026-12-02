@@ -1,9 +1,7 @@
 #include <iostream>
 
-#include "Dictionary.h"
-#include "RegistrationPipe.h"
 #include "ClientManager.h"
-#include "SharedMemory.h"
+#include "RegistrationPipe.h"
 
 int main()
 {
