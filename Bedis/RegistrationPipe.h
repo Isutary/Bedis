@@ -2,12 +2,14 @@
 
 #include "pch.h"
 
+#include "IWindowsApi.h"
+
 namespace Bedis::Models
 {
 	class RegistrationPipe
 	{
 	public:
-		RegistrationPipe();
+		RegistrationPipe(IWindowsApi& api = GetDefaultApi());
 		RegistrationPipe(const RegistrationPipe& other) = delete;
 		RegistrationPipe(RegistrationPipe&& other) noexcept;
 		RegistrationPipe& operator=(const RegistrationPipe& other) = delete;
@@ -19,7 +21,8 @@ namespace Bedis::Models
 		void Disconnect();
 		const unsigned long GetClientId() const { return m_clientId; }
 	private:
-		HANDLE m_pipe = nullptr;
-		unsigned long m_clientId = 0;
+		IWindowsApi& m_api;
+		HANDLE m_pipe;
+		unsigned long m_clientId;
 	};
 }

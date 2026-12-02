@@ -43,6 +43,9 @@
     <ClCompile Include="SharedMemory.cpp">
       <Filter>Source Files\Models</Filter>
     </ClCompile>
+    <ClCompile Include="WindowsApi.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Dictionary.h">
@@ -63,6 +66,12 @@
     </ClInclude>
     <ClInclude Include="RegistrationPipe.h">
       <Filter>Header Files\Models</Filter>
+    </ClInclude>
+    <ClInclude Include="WindowsApi.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="IWindowsApi.h">
+      <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

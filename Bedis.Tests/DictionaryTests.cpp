@@ -1,14 +1,11 @@
 #include "pch.h"
 
-namespace Bedis
+namespace Bedis::Tests
 {
 	class DictionaryTest : public testing::Test
 	{
 	protected:
-		Dictionary<int> m_dictionary;
-		DictionaryTest() : m_dictionary(Dictionary<int>()) 
-		{
-		}
+		Dictionary<int> m_dictionary = Dictionary<int>();
 	};
 
 	TEST_F(DictionaryTest, CreatedEmpty)

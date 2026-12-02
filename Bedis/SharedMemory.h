@@ -2,12 +2,14 @@
 
 #include "pch.h"
 
+#include "IWindowsApi.h"
+
 namespace Bedis::Models
 {
 	class SharedMemory
 	{
 	public:
-		SharedMemory(std::wstring_view name, const std::size_t size);
+		SharedMemory(const std::wstring& name, const std::size_t size, IWindowsApi& api = GetDefaultApi());
 		SharedMemory(const SharedMemory& other) = delete;
 		SharedMemory& operator=(const SharedMemory& other) = delete;
 		~SharedMemory();
@@ -16,6 +18,7 @@ namespace Bedis::Models
 		std::wstring_view GetName() const { return m_name; }
 		std::size_t GetSize() const { return m_size; }
 	private:
+		IWindowsApi& m_api;
 		HANDLE m_memory;
 		void* m_baseAddress;
 		std::wstring m_name;

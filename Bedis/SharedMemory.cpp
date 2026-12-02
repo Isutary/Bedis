@@ -2,18 +2,11 @@
 
 namespace Bedis::Models
 {
-	SharedMemory::SharedMemory(std::wstring_view name, const std::size_t size)
+	SharedMemory::SharedMemory(const std::wstring& name, const std::size_t size, IWindowsApi& api) : m_api(api)
 	{
-		auto memory = CreateFileMapping(
-			INVALID_HANDLE_VALUE,
-			NULL,
-			PAGE_READWRITE,
-			static_cast<DWORD>(size >> 32),
-			static_cast<DWORD>(size),
-			name.data()
-		);
+		auto memory = m_api.CreateSharedMemory(name, size);
 
-		auto errorCode = GetLastError();
+		auto errorCode = m_api.GetLastError();
 		if (memory == NULL)
 		{
 			auto error = std::format("Error while creating shared memory. Error: {}", errorCode);
@@ -21,22 +14,16 @@ namespace Bedis::Models
 		}
 		else if (errorCode == ERROR_ALREADY_EXISTS)
 		{
-			CloseHandle(memory);
+			m_api.CloseHandle(memory);
 			throw std::runtime_error("Object with specified name already exists.");
 		}
 
-		auto address = MapViewOfFile(
-			memory,
-			FILE_MAP_ALL_ACCESS,
-			(DWORD)0,
-			(DWORD)0,
-			size
-		);
+		auto address = m_api.MapView(memory);
 
 		if (address == NULL)
 		{
-			CloseHandle(memory);
-			auto error = std::format("Error while mapping shared memory. Error: {}", GetLastError());
+			auto error = std::format("Error while mapping shared memory. Error: {}", m_api.GetLastError());
+			m_api.CloseHandle(memory);
 			throw std::runtime_error(error);
 		}
 
@@ -48,7 +35,7 @@ namespace Bedis::Models
 
 	SharedMemory::~SharedMemory()
 	{
-		UnmapViewOfFile(m_baseAddress);
-		CloseHandle(m_memory);
+		m_api.UnmapView(m_baseAddress);
+		m_api.CloseHandle(m_memory);
 	}
 }
