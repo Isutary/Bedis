@@ -1,13 +1,14 @@
 #pragma once
 
+#include <string>
+#include <Windows.h>
+
 #include <gmock/gmock-actions.h>
 #include <gmock/gmock-function-mocker.h>
 #include <gmock/gmock-matchers.h>
 #include <gmock/gmock-spec-builders.h>
 
 #include "IWindowsApi.h"
-#include <string>
-#include <Windows.h>
 
 class WindowsApiMock : public IWindowsApi
 {
@@ -21,8 +22,7 @@ public:
 		ON_CALL(*this, UnmapView(testing::_)).WillByDefault(testing::Return(TRUE));
 		ON_CALL(*this, CreateRegistrationPipe()).WillByDefault(testing::Return(&m_pipe));
 		ON_CALL(*this, WaitForClientConnection(testing::_)).WillByDefault(testing::Return(TRUE));
-		// TODO: make this set argument to something I can compare against.
-		ON_CALL(*this, GetPipeClientProcessId(testing::_, testing::_)).WillByDefault(testing::DoAll(testing::SetArgPointee<1>(123L), testing::Return(TRUE)));
+		ON_CALL(*this, GetPipeClientProcessId(testing::_, testing::_)).WillByDefault(testing::DoAll(testing::SetArgPointee<1>(m_clientId), testing::Return(TRUE)));
 		ON_CALL(*this, WriteFile(testing::_, testing::_)).WillByDefault(testing::Return(TRUE));
 		ON_CALL(*this, FlushBuffers(testing::_)).WillByDefault(testing::Return(TRUE));
 		ON_CALL(*this, DisconnectPipe(testing::_)).WillByDefault(testing::Return(TRUE));
@@ -45,4 +45,5 @@ private:
 	int m_memory = 1;
 	int m_baseAddress = 1;
 	int m_pipe = 1;
+	unsigned long m_clientId = 1;
 };
