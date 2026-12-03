@@ -1,5 +1,7 @@
 #include "pch.h"
 
+#include <gtest/gtest.h>
+
 #include "Dictionary.h"
 
 namespace Bedis::Core::Tests
@@ -15,7 +17,7 @@ namespace Bedis::Core::Tests
 		// Arrange, Act & Assert
 		EXPECT_EQ(m_dictionary.getElementCount(), 0) << "Dictionary should be empty upon creation.";
 	}
-	
+
 	TEST_F(DictionaryTest, CreatedWithCorrectSize)
 	{
 		// Arrange
@@ -88,7 +90,7 @@ namespace Bedis::Core::Tests
 		// Assert
 		EXPECT_EQ(*result, value) << "Value returned should be equal to value stored.";
 	}
-	
+
 	TEST_F(DictionaryTest, GetThrowsIfNotFound)
 	{
 		// Arrange & Act
@@ -158,7 +160,7 @@ namespace Bedis::Core::Tests
 		EXPECT_EQ(*m_dictionary.get("2"), 22) << "Key-value pairs should remain the same.";
 		EXPECT_EQ(*m_dictionary.get("3"), 33) << "Key-value pairs should remain the same.";
 	}
-	
+
 	TEST_F(DictionaryTest, TableShrinksWhenUnderloaded)
 	{
 		// Arrange

@@ -8,9 +8,13 @@
     </ClCompile>
     <ClCompile Include="$(MSBuildThisFileDirectory)..\..\lib\native\src\gtest\gtest-all.cc" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\..\lib\native\src\gmock\gmock-all.cc" />
+    <ClCompile Include="..\packages\gmock.1.11.0\lib\native\src\gmock\src\gmock_main.cc" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h" />
+    <ClInclude Include="WindowsApiMock.h">
+      <Filter>Mocks</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
@@ -18,6 +22,9 @@
   <ItemGroup>
     <Filter Include="Models">
       <UniqueIdentifier>{7f0b441d-2cf2-4e79-a58f-d5ee55328a27}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Mocks">
+      <UniqueIdentifier>{b4d2cffb-309c-4a12-a893-38e13954c57f}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>
