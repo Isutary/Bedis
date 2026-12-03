@@ -3,11 +3,12 @@
 #include "string"
 
 #include <gmock/gmock-actions.h>
-#include <gmock/gmock-spec-builders.h>
 #include <gmock/gmock-matchers.h>
+#include <gmock/gmock-spec-builders.h>
 
 #include "SharedMemory.h"
 #include "WindowsApiMock.h"
+#include <stdexcept>
 
 namespace Bedis::Core::Models::Tests
 {
@@ -26,17 +27,17 @@ namespace Bedis::Core::Models::Tests
 		EXPECT_CALL(m_apiMock, CreateSharedMemory(m_name, m_size)).Times(1).WillOnce(testing::Return(hMemory));
 
 		// Act & Assert
-		ASSERT_ANY_THROW(SharedMemory(m_name, m_size, m_apiMock));
+		ASSERT_THROW(SharedMemory(m_name, m_size, m_apiMock), std::runtime_error);
 	}
 
 	TEST_F(SharedMemoryTest, ThrowsIfMemoryWithSameNameAlreadyExists)
 	{
 		// Arrange
 		EXPECT_CALL(m_apiMock, GetLastError()).Times(1).WillOnce(testing::Return(ERROR_ALREADY_EXISTS));
-		EXPECT_CALL(m_apiMock, CloseHandle(testing::_)).Times(1);
+		EXPECT_CALL(m_apiMock, CloseHandle(m_apiMock.GetMemoryHandle())).Times(1);
 
 		// Act & Assert
-		ASSERT_ANY_THROW(SharedMemory(m_name, m_size, m_apiMock));
+		ASSERT_THROW(SharedMemory(m_name, m_size, m_apiMock), std::runtime_error);
 	}
 
 	TEST_F(SharedMemoryTest, ThrowsIfMappingFails)
@@ -44,17 +45,15 @@ namespace Bedis::Core::Models::Tests
 		// Arrange
 		HANDLE hMemory = NULL;
 		EXPECT_CALL(m_apiMock, MapView(testing::_)).Times(1).WillOnce(testing::Return(hMemory));
-		EXPECT_CALL(m_apiMock, CloseHandle(testing::_)).Times(1);
+		EXPECT_CALL(m_apiMock, CloseHandle(m_apiMock.GetMemoryHandle())).Times(1);
 
 		// Act & Assert
-		ASSERT_ANY_THROW(SharedMemory(m_name, m_size, m_apiMock));
+		ASSERT_THROW(SharedMemory(m_name, m_size, m_apiMock), std::runtime_error);
 	}
 
 	TEST_F(SharedMemoryTest, CreatedWithCorrectValues)
 	{
-		// Arrange
-
-		// Act
+		// Arrange & Act
 		auto memory = SharedMemory(m_name, m_size, m_apiMock);
 
 		// Act & Arrange
