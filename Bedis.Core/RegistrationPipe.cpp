@@ -1,6 +1,12 @@
 #include "pch.h"
 
+#include <format>
+#include <stdexcept>
+#include <Windows.h>
+
+#include "IWindowsApi.h"
 #include "RegistrationPipe.h"
+#include <string>
 
 namespace Bedis::Core::Models
 {
@@ -26,9 +32,12 @@ namespace Bedis::Core::Models
 
 	RegistrationPipe::~RegistrationPipe()
 	{
-		Flush();
-		Disconnect();
-		m_api.CloseHandle(m_pipe);
+		if (m_pipe != nullptr)
+		{
+			Flush();
+			Disconnect();
+			m_api.CloseHandle(m_pipe);
+		}
 	}
 
 	void RegistrationPipe::Listen()
@@ -60,12 +69,12 @@ namespace Bedis::Core::Models
 		}
 	}
 
-	void RegistrationPipe::Flush() const
+	void RegistrationPipe::Flush() const noexcept
 	{
 		m_api.FlushBuffers(m_pipe);
 	}
 
-	void RegistrationPipe::Disconnect()
+	void RegistrationPipe::Disconnect() noexcept
 	{
 		m_api.DisconnectPipe(m_pipe);
 		m_clientId = 0;

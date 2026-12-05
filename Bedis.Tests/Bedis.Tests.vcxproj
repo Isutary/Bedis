@@ -108,6 +108,8 @@
     <ClInclude Include="WindowsApiMock.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="ClientTests.cpp" />
+    <ClCompile Include="RegistrationPipeTests.cpp" />
     <ClCompile Include="SharedMemoryTests.cpp" />
     <ClCompile Include="DictionaryTests.cpp" />
     <ClCompile Include="..\packages\gmock.1.11.0\lib\native\src\gmock\src\gmock_main.cc">

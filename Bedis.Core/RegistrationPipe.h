@@ -18,8 +18,8 @@ namespace Bedis::Core::Models
 		~RegistrationPipe();
 		void Listen();
 		void Write(const std::wstring& message) const;
-		void Flush() const;
-		void Disconnect();
+		void Flush() const noexcept;
+		void Disconnect() noexcept;
 		const unsigned long GetClientId() const { return m_clientId; }
 	private:
 		IWindowsApi& m_api;

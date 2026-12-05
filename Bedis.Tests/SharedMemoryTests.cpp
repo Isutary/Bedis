@@ -18,37 +18,41 @@ namespace Bedis::Core::Models::Tests
 		WindowsApiMock m_apiMock = WindowsApiMock();
 		std::wstring m_name = L"UnitTest";
 		std::size_t m_size = 100;
+		SharedMemory m_sharedMemory = SharedMemory(m_name, m_size, m_apiMock);
 	};
 
-	TEST_F(SharedMemoryTest, ThrowsIfCantCreateFileMapping)
+	TEST_F(SharedMemoryTest, CreateThrowsIfCantCreateFileMapping)
 	{
 		// Arrange
+		auto apiMock = WindowsApiMock();
 		HANDLE hMemory = NULL;
-		EXPECT_CALL(m_apiMock, CreateSharedMemory(m_name, m_size)).Times(1).WillOnce(testing::Return(hMemory));
+		EXPECT_CALL(apiMock, CreateSharedMemory(m_name, m_size)).Times(1).WillOnce(testing::Return(hMemory));
 
 		// Act & Assert
-		ASSERT_THROW(SharedMemory(m_name, m_size, m_apiMock), std::runtime_error);
+		ASSERT_THROW(SharedMemory(m_name, m_size, apiMock), std::runtime_error);
 	}
 
-	TEST_F(SharedMemoryTest, ThrowsIfMemoryWithSameNameAlreadyExists)
+	TEST_F(SharedMemoryTest, CreateThrowsIfMemoryWithSameNameAlreadyExists)
 	{
 		// Arrange
-		EXPECT_CALL(m_apiMock, GetLastError()).Times(1).WillOnce(testing::Return(ERROR_ALREADY_EXISTS));
-		EXPECT_CALL(m_apiMock, CloseHandle(m_apiMock.GetMemoryHandle())).Times(1);
+		auto apiMock = WindowsApiMock();
+		EXPECT_CALL(apiMock, GetLastError()).Times(1).WillOnce(testing::Return(ERROR_ALREADY_EXISTS));
+		EXPECT_CALL(apiMock, CloseHandle(apiMock.GetMemoryHandle())).Times(1);
 
 		// Act & Assert
-		ASSERT_THROW(SharedMemory(m_name, m_size, m_apiMock), std::runtime_error);
+		ASSERT_THROW(SharedMemory(m_name, m_size, apiMock), std::runtime_error);
 	}
 
-	TEST_F(SharedMemoryTest, ThrowsIfMappingFails)
+	TEST_F(SharedMemoryTest, CreateThrowsIfMappingFails)
 	{
 		// Arrange
+		auto apiMock = WindowsApiMock();
 		HANDLE hMemory = NULL;
-		EXPECT_CALL(m_apiMock, MapView(testing::_)).Times(1).WillOnce(testing::Return(hMemory));
-		EXPECT_CALL(m_apiMock, CloseHandle(m_apiMock.GetMemoryHandle())).Times(1);
+		EXPECT_CALL(apiMock, MapView(apiMock.GetMemoryHandle())).Times(1).WillOnce(testing::Return(hMemory));
+		EXPECT_CALL(apiMock, CloseHandle(apiMock.GetMemoryHandle())).Times(1);
 
 		// Act & Assert
-		ASSERT_THROW(SharedMemory(m_name, m_size, m_apiMock), std::runtime_error);
+		ASSERT_THROW(SharedMemory(m_name, m_size, apiMock), std::runtime_error);
 	}
 
 	TEST_F(SharedMemoryTest, CreatedWithCorrectValues)
@@ -56,10 +60,18 @@ namespace Bedis::Core::Models::Tests
 		// Arrange & Act
 		auto memory = SharedMemory(m_name, m_size, m_apiMock);
 
-		// Act & Arrange
+		// Assert
 		EXPECT_EQ(memory.GetHandle(), m_apiMock.GetMemoryHandle());
 		EXPECT_EQ(memory.GetBaseAddress(), m_apiMock.GetBaseAddress());
 		EXPECT_EQ(memory.GetName(), m_name);
 		EXPECT_EQ(memory.GetSize(), m_size);
+	}
+
+	TEST_F(SharedMemoryTest, DestructorCleansUp)
+	{
+		// Arrange, Act & Assert
+		testing::InSequence sequence;
+		EXPECT_CALL(m_apiMock, UnmapView(m_apiMock.GetBaseAddress())).Times(1);
+		EXPECT_CALL(m_apiMock, CloseHandle(m_apiMock.GetMemoryHandle())).Times(1);
 	}
 }
