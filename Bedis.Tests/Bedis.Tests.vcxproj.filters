@@ -18,6 +18,9 @@
     <ClCompile Include="MemoryManagerTests.cpp">
       <Filter>Managers</Filter>
     </ClCompile>
+    <ClCompile Include="ClientManagerTests.cpp">
+      <Filter>Managers</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h" />

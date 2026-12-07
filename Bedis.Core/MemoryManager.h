@@ -4,6 +4,8 @@
 #include <list>
 #include <memory>
 
+#include <string>
+
 #include "IWindowsApi.h"
 #include "SharedMemory.h"
 

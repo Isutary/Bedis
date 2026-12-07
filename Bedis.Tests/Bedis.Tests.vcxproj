@@ -108,6 +108,7 @@
     <ClInclude Include="WindowsApiMock.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="ClientManagerTests.cpp" />
     <ClCompile Include="ClientTests.cpp" />
     <ClCompile Include="MemoryManagerTests.cpp" />
     <ClCompile Include="RegistrationPipeTests.cpp" />
