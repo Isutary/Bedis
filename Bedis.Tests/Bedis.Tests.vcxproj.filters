@@ -15,6 +15,9 @@
     <ClCompile Include="RegistrationPipeTests.cpp">
       <Filter>Models</Filter>
     </ClCompile>
+    <ClCompile Include="MemoryManagerTests.cpp">
+      <Filter>Managers</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h" />
@@ -31,6 +34,9 @@
     </Filter>
     <Filter Include="Mocks">
       <UniqueIdentifier>{b4d2cffb-309c-4a12-a893-38e13954c57f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Managers">
+      <UniqueIdentifier>{67f2caf7-0dd9-4cb5-a546-7aded8616b84}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>

@@ -1,7 +1,6 @@
 #pragma once
 
 #include <string>
-#include <string_view>
 #include <Windows.h>
 
 #include "IWindowsApi.h"
@@ -17,7 +16,7 @@ namespace Bedis::Core::Models
 		~SharedMemory();
 		HANDLE GetHandle() const { return m_memory; }
 		void* GetBaseAddress() const { return m_baseAddress; }
-		std::wstring_view GetName() const { return m_name; }
+		const std::wstring& GetName() const { return m_name; }
 		std::size_t GetSize() const { return m_size; }
 	private:
 		IWindowsApi& m_api;

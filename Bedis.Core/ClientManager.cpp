@@ -1,5 +1,13 @@
 #include "pch.h"
 
+#include <algorithm>
+#include <cstdint>
+#include <list>
+#include <memory>
+#include <stdexcept>
+#include <string>
+#include <utility>
+
 #include "ClientManager.h"
 
 namespace Bedis::Core::Managers

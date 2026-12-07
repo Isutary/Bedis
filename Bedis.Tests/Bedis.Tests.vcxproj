@@ -109,6 +109,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="ClientTests.cpp" />
+    <ClCompile Include="MemoryManagerTests.cpp" />
     <ClCompile Include="RegistrationPipeTests.cpp" />
     <ClCompile Include="SharedMemoryTests.cpp" />
     <ClCompile Include="DictionaryTests.cpp" />

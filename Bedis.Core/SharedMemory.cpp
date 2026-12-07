@@ -1,5 +1,11 @@
 #include "pch.h"
 
+#include <format>
+#include <stdexcept>
+#include <string>
+#include <Windows.h>
+
+#include "IWindowsApi.h"
 #include "SharedMemory.h"
 
 namespace Bedis::Core::Models

@@ -1,5 +1,12 @@
 #include "pch.h"
 
+#include <algorithm>
+#include <list>
+#include <memory>
+#include <stdexcept>
+#include <string>
+#include <utility>
+
 #include "MemoryManager.h"
 
 namespace Bedis::Core::Managers
@@ -12,7 +19,7 @@ namespace Bedis::Core::Managers
 			throw std::runtime_error("Shared memory region with provided name already exists.");
 		}
 
-		auto memory = std::make_unique<SharedMemory>(name, size);
+		auto memory = std::make_unique<SharedMemory>(name, size, m_api);
 		auto ptr = memory.get();
 
 		m_clients.push_back(std::move(memory));

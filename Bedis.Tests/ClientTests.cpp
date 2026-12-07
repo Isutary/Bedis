@@ -1,9 +1,6 @@
 #include "pch.h"
 
-#include <gtest/gtest.h>
-
-#include "Client.h"
-
+// TODO: Implement once Client class is actually implemented.
 namespace Bedis::Core::Models::Tests
 {
 }

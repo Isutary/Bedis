@@ -1,4 +1,5 @@
 #include <iostream>
+#include <stdexcept>
 
 #include "ClientManager.h"
 #include "RegistrationPipe.h"

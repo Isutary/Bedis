@@ -18,7 +18,7 @@ namespace Bedis::Core::Tests
 		EXPECT_EQ(m_dictionary.getElementCount(), 0) << "Dictionary should be empty upon creation.";
 	}
 
-	TEST_F(DictionaryTest, CreatedWithCorrectSize)
+	TEST_F(DictionaryTest, CreatedWithCorrectValues)
 	{
 		// Arrange
 		auto dictionary = Dictionary<int>(10);
